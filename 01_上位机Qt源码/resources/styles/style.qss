@@ -1,0 +1,163 @@
+/* 溅射仪监测系统 - 现代深色主题样式表 */
+
+/* 全局样式 */
+QWidget {
+    background-color: #1e2330;
+    color: #e0e0e0;
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+}
+
+/* 主窗口 */
+QMainWindow {
+    background-color: #1e2330;
+}
+
+/* 菜单栏 */
+QMenuBar {
+    background-color: #252a3a;
+    border-bottom: 1px solid #3a4055;
+    padding: 5px;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    padding: 8px 15px;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: #3a4055;
+}
+
+QMenu {
+    background-color: #252a3a;
+    border: 1px solid #3a4055;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+QMenu::item {
+    padding: 8px 30px;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background-color: #00c896;
+    color: white;
+}
+
+/* 工具栏 */
+QToolBar {
+    background-color: #252a3a;
+    border-bottom: 1px solid #3a4055;
+    padding: 8px;
+    spacing: 10px;
+}
+
+/* 按钮 */
+QPushButton {
+    background-color: #3a4055;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    color: #e0e0e0;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #4a5065;
+}
+
+QPushButton:pressed {
+    background-color: #2a3045;
+}
+
+QPushButton:checked {
+    background-color: #00c896;
+    color: white;
+}
+
+QPushButton#connectButton:checked {
+    background-color: #ff5555;
+}
+
+/* 下拉框 */
+QComboBox {
+    background-color: #3a4055;
+    border: 1px solid #4a5065;
+    border-radius: 6px;
+    padding: 6px 12px;
+    min-width: 80px;
+}
+
+QComboBox:hover {
+    border-color: #00c896;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #252a3a;
+    border: 1px solid #3a4055;
+    selection-background-color: #00c896;
+}
+
+/* 分组框 */
+QGroupBox {
+    background-color: #252a3a;
+    border: 1px solid #3a4055;
+    border-radius: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 15px;
+    padding: 0 10px;
+    color: #00c896;
+}
+
+/* 状态栏 */
+QStatusBar {
+    background-color: #252a3a;
+    border-top: 1px solid #3a4055;
+}
+
+QStatusBar::item {
+    border: none;
+}
+
+/* 滚动条 */
+QScrollBar:vertical {
+    background-color: #1e2330;
+    width: 10px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #3a4055;
+    border-radius: 5px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #4a5065;
+}
+
+/* 标签 */
+QLabel {
+    color: #e0e0e0;
+}
+
+/* 图表视图 */
+QChartView {
+    background-color: #1e2330;
+    border: 1px solid #3a4055;
+    border-radius: 8px;
+}
+

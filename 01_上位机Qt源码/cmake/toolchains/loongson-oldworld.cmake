@@ -1,0 +1,45 @@
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_VERSION 4.19)
+
+set(LOONGSON_SYSTEM_PROCESSOR "mips64el" CACHE STRING "旧世界目标架构，例如 mips64el / mipsel")
+set(LOONGSON_TOOLCHAIN_PREFIX "" CACHE STRING "交叉编译器前缀，例如 /opt/sdk/bin/mips64el-linux-gnuabi64-")
+set(LOONGSON_SYSROOT "" CACHE PATH "旧世界根文件系统 / sysroot 路径")
+set(QT5_CMAKE_DIR "" CACHE PATH "旧世界 Qt5Config.cmake 所在目录，可选")
+
+if(NOT LOONGSON_TOOLCHAIN_PREFIX)
+    message(FATAL_ERROR
+        "请设置 LOONGSON_TOOLCHAIN_PREFIX，例如 -DLOONGSON_TOOLCHAIN_PREFIX=/opt/sdk/bin/mips64el-linux-gnuabi64-")
+endif()
+
+if(NOT LOONGSON_SYSROOT)
+    message(FATAL_ERROR
+        "请设置 LOONGSON_SYSROOT，例如 -DLOONGSON_SYSROOT=/opt/sdk/sysroot")
+endif()
+
+set(CMAKE_SYSTEM_PROCESSOR "${LOONGSON_SYSTEM_PROCESSOR}")
+
+set(CMAKE_C_COMPILER "${LOONGSON_TOOLCHAIN_PREFIX}gcc")
+set(CMAKE_CXX_COMPILER "${LOONGSON_TOOLCHAIN_PREFIX}g++")
+set(CMAKE_SYSROOT "${LOONGSON_SYSROOT}")
+
+set(CMAKE_FIND_ROOT_PATH "${LOONGSON_SYSROOT}")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+
+list(APPEND CMAKE_PREFIX_PATH
+    "${LOONGSON_SYSROOT}/usr"
+    "${LOONGSON_SYSROOT}/usr/lib/cmake"
+    "${LOONGSON_SYSROOT}/usr/lib64/cmake"
+    "${LOONGSON_SYSROOT}/usr/local/lib/cmake"
+    "${LOONGSON_SYSROOT}/usr/local/lib64/cmake"
+)
+
+if(QT5_CMAKE_DIR)
+    list(PREPEND CMAKE_PREFIX_PATH "${QT5_CMAKE_DIR}")
+endif()
+
+message(STATUS "Oldworld target processor: ${CMAKE_SYSTEM_PROCESSOR}")
+message(STATUS "Oldworld sysroot: ${CMAKE_SYSROOT}")
+message(STATUS "Oldworld compiler prefix: ${LOONGSON_TOOLCHAIN_PREFIX}")

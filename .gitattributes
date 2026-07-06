@@ -1,0 +1,56 @@
+# Normalize text files in the repository. The rules below keep source code
+# stable across Windows/Linux while preserving common embedded IDE formats.
+
+* text=auto
+.gitattributes text eol=lf
+
+# C/C++ and embedded source files
+*.c text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.cc text eol=lf
+*.cxx text eol=lf
+*.s text eol=lf
+*.S text eol=lf
+*.ld text eol=lf
+
+# Qt, CMake, scripts, styles, and structured config
+*.pro text eol=lf
+*.pri text eol=lf
+*.qrc text eol=lf
+*.qss text eol=lf
+*.cmake text eol=lf
+CMakeLists.txt text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+
+# STM32CubeMX / Keil project files are commonly edited on Windows.
+*.ioc text eol=crlf
+*.uvprojx text eol=crlf
+*.uvoptx text eol=crlf
+*.uvguix text eol=crlf
+*.dbgconf text eol=crlf
+*.mxproject text eol=crlf
+
+# Binary artifacts and libraries
+*.a binary
+*.lib binary
+*.o binary
+*.obj binary
+*.elf binary
+*.hex binary
+*.bin binary
+*.axf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
